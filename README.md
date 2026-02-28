@@ -15,7 +15,7 @@ Powered by [Claude Code Hooks](https://docs.anthropic.com/en/docs/claude-code/ho
 
 ```bash
 # 1. Clone and install
-git clone https://github.com/zaheemnazoordeen/quran-code.git ~/quran-code
+git clone https://github.com/MuaZahh/quran-code.git ~/quran-code
 cd ~/quran-code && npm install
 
 # 2. Start the server (auto-opens in your browser)
