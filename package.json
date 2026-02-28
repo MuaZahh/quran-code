@@ -1,0 +1,16 @@
+{
+  "name": "quran-code",
+  "version": "1.0.0",
+  "description": "Recite Quran while Claude Code vibes. A beautiful Quran overlay triggered by Claude Code hooks.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["quran", "claude-code", "recitation"],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.0",
+    "ws": "^8.18.0"
+  }
+}

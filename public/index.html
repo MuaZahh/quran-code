@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quran Code — Recite While You Vibe Code</title>
+  <meta name="description" content="A beautiful Quran recitation overlay for Claude Code. Recite while AI codes.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕌</text></svg>">
+</head>
+<body>
+
+  <!-- WAITING SCREEN (visible when Quran modal is closed) -->
+  <div class="waiting-screen" id="waitingScreen">
+    <svg class="waiting-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 10 L50 5 M50 95 L50 90 M10 50 L5 50 M95 50 L90 50" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+      <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="1.5" opacity="0.2"/>
+      <path d="M50 20 Q65 35 65 50 Q65 65 50 80 Q35 65 35 50 Q35 35 50 20Z" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.3"/>
+      <circle cx="50" cy="50" r="4" fill="currentColor" opacity="0.4"/>
+    </svg>
+    <div class="waiting-text">
+      <span class="connection-dot" id="connectionDot"></span>
+      <span id="connectionText">Connecting...</span>
+    </div>
+    <div class="waiting-subtitle">Quran will appear when you prompt Claude Code</div>
+  </div>
+
+  <!-- QURAN MODAL OVERLAY -->
+  <div class="quran-overlay" id="quranOverlay">
+    <div class="quran-backdrop"></div>
+
+    <div class="quran-card">
+      <!-- Closing animation overlay -->
+      <div class="closing-message" id="closingMessage">
+        <div class="closing-icon">✨</div>
+        <div class="closing-text">بارك الله فيك</div>
+        <div class="closing-subtext">Claude has finished — may your code be blessed</div>
+      </div>
+
+      <!-- Header -->
+      <div class="quran-header">
+        <div class="header-left">
+          <div class="surah-selector">
+            <select id="surahSelect" title="Select a Surah"></select>
+          </div>
+        </div>
+        <div class="header-right">
+          <div>
+            <div class="timer-label">Reciting</div>
+            <div class="timer" id="timer">00:00</div>
+          </div>
+          <div class="status-badge active" id="statusBadge">
+            <div class="status-dot"></div>
+            <span>Live</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Surah Title -->
+      <div class="surah-title-bar" id="surahTitleBar">
+        <div class="surah-name-arabic" id="surahNameArabic">—</div>
+        <div class="surah-name-english" id="surahNameEnglish">Select a surah to begin</div>
+        <div class="bismillah" id="bismillah"></div>
+      </div>
+
+      <!-- Verses -->
+      <div class="verses-container" id="versesContainer">
+        <div class="loading" id="loadingIndicator" style="display: none;">
+          <div class="loading-spinner"></div>
+          Loading surah...
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="quran-footer">
+        <div class="verse-progress" id="verseProgress">—</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+        <div class="verse-progress" id="verseCount">—</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
