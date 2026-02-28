@@ -1,22 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quran Code — Recite While You Vibe Code</title>
   <meta name="description" content="A beautiful Quran recitation overlay for Claude Code. Recite while AI codes.">
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕌</text></svg>">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕌</text></svg>">
 </head>
+
 <body>
 
+  <!-- PERMISSION TOAST -->
+  <div class="permission-toast" id="permissionToast">
+    <div class="toast-icon">⚠️</div>
+    <div>
+      <div class="toast-text">Claude needs your permission</div>
+      <div class="toast-subtext">Switch to terminal to approve</div>
+    </div>
+  </div>
   <!-- WAITING SCREEN (visible when Quran modal is closed) -->
   <div class="waiting-screen" id="waitingScreen">
     <svg class="waiting-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M50 10 L50 5 M50 95 L50 90 M10 50 L5 50 M95 50 L90 50" stroke="currentColor" stroke-width="2" opacity="0.3"/>
-      <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="1.5" opacity="0.2"/>
-      <path d="M50 20 Q65 35 65 50 Q65 65 50 80 Q35 65 35 50 Q35 35 50 20Z" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.3"/>
-      <circle cx="50" cy="50" r="4" fill="currentColor" opacity="0.4"/>
+      <path d="M50 10 L50 5 M50 95 L50 90 M10 50 L5 50 M95 50 L90 50" stroke="currentColor" stroke-width="2"
+        opacity="0.3" />
+      <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="1.5" opacity="0.2" />
+      <path d="M50 20 Q65 35 65 50 Q65 65 50 80 Q35 65 35 50 Q35 35 50 20Z" stroke="currentColor" stroke-width="1.5"
+        fill="none" opacity="0.3" />
+      <circle cx="50" cy="50" r="4" fill="currentColor" opacity="0.4" />
     </svg>
     <div class="waiting-text">
       <span class="connection-dot" id="connectionDot"></span>
@@ -84,4 +97,5 @@
 
   <script src="app.js"></script>
 </body>
+
 </html>

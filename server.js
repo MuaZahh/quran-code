@@ -61,6 +61,13 @@ app.post('/close', (req, res) => {
     res.json({ status: 'ok', action: 'close' });
 });
 
+// Called by Notification hook — permission prompt alert
+app.post('/notify', (req, res) => {
+    console.log('[QuranCode] ⚠️ Claude needs permission — alerting user');
+    broadcast({ action: 'notify', timestamp: Date.now() });
+    res.json({ status: 'ok', action: 'notify' });
+});
+
 // ---- QURAN DATA API ----
 
 // Helper: fetch JSON from URL

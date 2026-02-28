@@ -23,6 +23,7 @@
     const verseProgress = $('verseProgress');
     const progressBar = $('progressBar');
     const verseCount = $('verseCount');
+    const permissionToast = $('permissionToast');
 
     // ---- STATE ----
     let ws = null;
@@ -31,6 +32,7 @@
     let timerStart = 0;
     let currentSurah = null;
     let surahs = [];
+    let toastTimeout = null;
 
     // ---- PREFERENCES (LocalStorage) ----
     const PREF_KEY = 'qurancode_prefs';
@@ -68,6 +70,8 @@
                     openModal();
                 } else if (data.action === 'close') {
                     closeModal();
+                } else if (data.action === 'notify') {
+                    showPermissionToast();
                 }
             } catch (e) {
                 console.error('[QuranCode] Parse error:', e);
@@ -323,6 +327,26 @@
                 break;
             }
         }
+    });
+
+    // ---- PERMISSION TOAST ----
+    function showPermissionToast() {
+        // Clear any existing timeout
+        if (toastTimeout) clearTimeout(toastTimeout);
+
+        permissionToast.classList.add('visible');
+        console.log('[QuranCode] ⚠️ Permission needed — showing toast');
+
+        // Auto-hide after 5 seconds
+        toastTimeout = setTimeout(() => {
+            permissionToast.classList.remove('visible');
+        }, 5000);
+    }
+
+    // Click toast to dismiss
+    permissionToast.addEventListener('click', () => {
+        permissionToast.classList.remove('visible');
+        if (toastTimeout) clearTimeout(toastTimeout);
     });
 
     // ---- INIT ----
